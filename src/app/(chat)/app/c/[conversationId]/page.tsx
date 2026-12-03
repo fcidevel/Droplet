@@ -1,5 +1,5 @@
 import { auth } from "@clerk/nextjs/server";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import ChatWrapper from "@/components/chat/chat-wrapper";
 import ChatAccountLoadErrorState from "@/components/shared/ChatAccountLoadErrorState";
 import { getEffectivePersonaAccessByPlan } from "@/lib/utils/effective-persona-access";
@@ -18,12 +18,13 @@ interface ConversationPageProps {
 export default async function ConversationPage({
   params,
 }: ConversationPageProps) {
-  const { conversationId } = await params;
   const { userId } = await auth();
 
   if (!userId) {
-    notFound();
+    redirect("/sign-in");
   }
+
+  const { conversationId } = await params;
 
   const userData = await ensureUserSynced(userId);
   if (!userData) {

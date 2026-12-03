@@ -54,9 +54,14 @@ function parseTab(value: string | undefined): LibraryTabId {
 }
 
 export default async function LibraryPage({ searchParams }: LibraryPageProps) {
+  const { userId } = await auth();
+
+  if (!userId) {
+    redirect("/sign-in");
+  }
+
   const { tab, chatsPage, imagesPage, audiosPage, uploadedPage } =
     await searchParams;
-  const { userId } = await auth();
   const activeTabId = parseTab(tab);
   const conversationsPage = parsePage(chatsPage);
   const imagesPageNumber = parsePage(imagesPage);
@@ -93,10 +98,6 @@ export default async function LibraryPage({ searchParams }: LibraryPageProps) {
     hasNextPage: false,
   };
   let hasLoadError = false;
-
-  if (!userId) {
-    redirect("/sign-in");
-  }
 
   try {
     const [taskHistory, images, audios, uploads, personas] = await Promise.all([

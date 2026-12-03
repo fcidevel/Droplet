@@ -21,25 +21,27 @@ interface ChatLayoutProps {
 export default async function ChatLayout({ children }: ChatLayoutProps) {
   const { userId } = await auth();
 
-  if (userId) {
-    const headerList = await headers();
-    const pathname = headerList.get("x-next-pathname") ?? "/app";
-    const userData = await ensureUserSynced(userId);
+  if (!userId) {
+    redirect("/sign-in");
+  }
 
-    if (!userData) {
-      return (
-        <ChatAccountLoadErrorState
-          retryHref={pathname}
-          containerClassName="ChatLayout"
-        />
-      );
-    }
+  const headerList = await headers();
+  const pathname = headerList.get("x-next-pathname") ?? "/app";
+  const userData = await ensureUserSynced(userId);
 
-    if (!userData.onboardingCompleted && userData.role !== "admin") {
-      const isExempt = ONBOARDING_EXEMPT_PATHS.has(pathname);
-      if (!isExempt && !pathname.startsWith("/app/onboarding")) {
-        redirect("/app/onboarding");
-      }
+  if (!userData) {
+    return (
+      <ChatAccountLoadErrorState
+        retryHref={pathname}
+        containerClassName="ChatLayout"
+      />
+    );
+  }
+
+  if (!userData.onboardingCompleted && userData.role !== "admin") {
+    const isExempt = ONBOARDING_EXEMPT_PATHS.has(pathname);
+    if (!isExempt && !pathname.startsWith("/app/onboarding")) {
+      redirect("/app/onboarding");
     }
   }
 

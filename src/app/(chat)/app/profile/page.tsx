@@ -20,10 +20,16 @@ import {
 import { Transaction } from "@/types/TransactionData.d";
 import { auth } from "@clerk/nextjs/server";
 import PageHead from "@/components/layout/PageHead";
+import { redirect } from "next/navigation";
 
 export default async function AppProfilePage() {
   const { userId } = await auth();
-  const userData = userId ? await ensureUserSynced(userId) : null;
+
+  if (!userId) {
+    redirect("/sign-in");
+  }
+
+  const userData = await ensureUserSynced(userId);
   let userTxns: Transaction[] | null = null;
 
   const [effectivePlanConfig, supportEmail, promoContent, currencySymbol] =
@@ -35,7 +41,7 @@ export default async function AppProfilePage() {
     ]);
 
   if (userData?.plan) {
-    userTxns = (await getAllTransactions(userId!)) || null;
+    userTxns = (await getAllTransactions(userId)) || null;
   }
 
   const stripeId = userData?.plan?.stripeId || null;

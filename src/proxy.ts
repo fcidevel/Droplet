@@ -1,21 +1,12 @@
 import { NextFetchEvent, NextRequest, NextResponse } from "next/server";
-import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
+import { clerkMiddleware } from "@clerk/nextjs/server";
 
-const isProtectedRoute = createRouteMatcher(["/app(.*)", "/admin(.*)"]);
-const isAdminRoute = createRouteMatcher(["/admin(.*)"]);
-
-const clerkProxy = clerkMiddleware(async (auth, req: NextRequest) => {
-  const { userId, sessionClaims } = await auth();
-  const isAdmin = sessionClaims?.metadata?.role === "admin";
-
-  if (!userId && isProtectedRoute(req)) {
-    return NextResponse.redirect(new URL("/sign-in", req.url));
-  }
-
-  if (userId && !isAdmin && isAdminRoute(req)) {
-    return NextResponse.redirect(new URL("/403", req.url));
-  }
-
+// Auth is enforced at the resource, not here: every protected layout, page,
+// Route Handler and Server Action checks the session itself. Clerk deprecated
+// path-based gating with createRouteMatcher(), because path matching can
+// diverge from how Next.js routes requests. clerkMiddleware() stays because
+// Clerk needs it to make auth() available downstream.
+const clerkProxy = clerkMiddleware(async (_auth, req: NextRequest) => {
   const requestHeaders = new Headers(req.headers);
   requestHeaders.set("x-next-pathname", req.nextUrl.pathname);
 

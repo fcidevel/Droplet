@@ -9,6 +9,7 @@ import { AdminManagedForm } from "@/components/admin/admin-managed-form";
 import { AdminFormSubmitButton } from "@/components/admin/admin-form-submit-button";
 import UsageMetricRow from "@/components/shared/usage-metric-row";
 import { getAdminUserDetail } from "@/lib/utils/admin-queries";
+import { requireAdminPageAccess } from "@/lib/utils/admin-auth";
 import { getEffectiveCurrencySymbol } from "@/lib/utils/effective-plan-config";
 
 interface AdminUserDetailPageProps {
@@ -18,6 +19,8 @@ interface AdminUserDetailPageProps {
 export default async function AdminUserDetailPage({
   params,
 }: AdminUserDetailPageProps) {
+  await requireAdminPageAccess();
+
   const { userId } = await params;
   const [user, currencySymbol] = await Promise.all([
     getAdminUserDetail(userId),

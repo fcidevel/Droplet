@@ -14,10 +14,16 @@ import { getEffectivePersonaAccessByPlan } from "@/lib/utils/effective-persona-a
 import { getEffectivePromoContent } from "@/lib/utils/effective-promo-content";
 import PageHead from "@/components/layout/PageHead";
 import AccountLoadErrorState from "@/components/shared/account-load-error-state";
+import { redirect } from "next/navigation";
 
 export default async function AppPlansPage() {
   const { userId } = await auth();
-  const userData = userId ? await ensureUserSynced(userId) : null;
+
+  if (!userId) {
+    redirect("/sign-in");
+  }
+
+  const userData = await ensureUserSynced(userId);
   const [
     effectivePlanConfig,
     personaAccessByPlan,

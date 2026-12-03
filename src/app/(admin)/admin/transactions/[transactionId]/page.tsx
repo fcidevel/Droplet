@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import PageHead from "@/components/layout/PageHead";
 import { getAdminTransactionDetail } from "@/lib/utils/admin-queries";
+import { requireAdminPageAccess } from "@/lib/utils/admin-auth";
 import { getEffectiveCurrencySymbol } from "@/lib/utils/effective-plan-config";
 
 interface AdminTransactionDetailPageProps {
@@ -10,6 +11,8 @@ interface AdminTransactionDetailPageProps {
 export default async function AdminTransactionDetailPage({
   params,
 }: AdminTransactionDetailPageProps) {
+  await requireAdminPageAccess();
+
   const { transactionId } = await params;
   const [transaction, currencySymbol] = await Promise.all([
     getAdminTransactionDetail(transactionId),

@@ -1,5 +1,6 @@
 import PageHead from "@/components/layout/PageHead";
 import { getAdminUsageAnalytics } from "@/lib/utils/admin-queries";
+import { requireAdminPageAccess } from "@/lib/utils/admin-auth";
 import { getEffectiveCurrencySymbol } from "@/lib/utils/effective-plan-config";
 
 function formatCost(costCents: number, currencySymbol: string) {
@@ -7,6 +8,8 @@ function formatCost(costCents: number, currencySymbol: string) {
 }
 
 export default async function AdminUsagePage() {
+  await requireAdminPageAccess();
+
   const [analytics, currencySymbol] = await Promise.all([
     getAdminUsageAnalytics(),
     getEffectiveCurrencySymbol(),

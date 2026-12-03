@@ -1,5 +1,6 @@
 import PageHead from "@/components/layout/PageHead";
 import { getAdminSettingsSnapshot } from "@/lib/utils/admin-queries";
+import { requireAdminPageAccess } from "@/lib/utils/admin-auth";
 import { ModelSettingsFormValue } from "@/types/AdminData.d";
 import { AdminModelsSection } from "@/components/admin/settings/admin-models-section";
 import { AdminPricingSection } from "@/components/admin/settings/admin-pricing-section";
@@ -57,6 +58,8 @@ import { PersonaId } from "@/types/PersonaData.d";
 import { STOP_REASON_CODES } from "@/constants/stop-reasons";
 
 export default async function AdminSettingsPage() {
+  await requireAdminPageAccess();
+
   const snapshot = await getAdminSettingsSnapshot();
   const modelDefaults = snapshot.defaults.models as ModelSettingsFormValue;
   const pricingDefaults = snapshot.defaults.pricing as PricingSettingsFormValue;

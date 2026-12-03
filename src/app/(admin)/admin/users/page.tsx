@@ -4,6 +4,7 @@ import FormInput from "@/components/shared/form-input";
 import PageHead from "@/components/layout/PageHead";
 import { AdminUsersTable } from "@/components/admin/users/admin-users-table";
 import { getAdminUsers } from "@/lib/utils/admin-queries";
+import { requireAdminPageAccess } from "@/lib/utils/admin-auth";
 
 interface AdminUsersPageProps {
   searchParams: Promise<{ q?: string; page?: string }>;
@@ -22,6 +23,8 @@ function parsePositivePage(value?: string): number {
 export default async function AdminUsersPage({
   searchParams,
 }: AdminUsersPageProps) {
+  await requireAdminPageAccess();
+
   const { q, page } = await searchParams;
   const usersResponse = await getAdminUsers(q, parsePositivePage(page));
 

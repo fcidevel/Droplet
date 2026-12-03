@@ -1,8 +1,11 @@
 import PageHead from "@/components/layout/PageHead";
 import { AdminWebsiteManager } from "@/components/admin/website/admin-website-manager";
 import { getAdminWebsitePages } from "@/lib/utils/admin-queries";
+import { requireAdminPageAccess } from "@/lib/utils/admin-auth";
 
 export default async function AdminWebsitePage() {
+  await requireAdminPageAccess();
+
   const pages = await getAdminWebsitePages();
 
   return (

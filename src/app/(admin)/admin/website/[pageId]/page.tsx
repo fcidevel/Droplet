@@ -6,6 +6,7 @@ import { AdminFormSubmitButton } from "@/components/admin/admin-form-submit-butt
 import FormInput from "@/components/shared/form-input";
 import { savePublicPageAction } from "@/lib/actions/admin-pages.actions";
 import { getAdminPublicPage } from "@/lib/utils/admin-queries";
+import { requireAdminPageAccess } from "@/lib/utils/admin-auth";
 
 interface AdminWebsiteEditorPageProps {
   params: Promise<{ pageId: string }>;
@@ -14,6 +15,8 @@ interface AdminWebsiteEditorPageProps {
 export default async function AdminWebsiteEditorPage({
   params,
 }: AdminWebsiteEditorPageProps) {
+  await requireAdminPageAccess();
+
   const { pageId } = await params;
   const page = await getAdminPublicPage(pageId);
 

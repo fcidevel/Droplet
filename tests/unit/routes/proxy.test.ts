@@ -28,31 +28,25 @@ vi.mock("@clerk/nextjs/server", () => ({
         req,
       );
   },
-  createRouteMatcher: (patterns: string[]) => {
-    return (req: NextRequest) => {
-      const pathname = req.nextUrl.pathname;
-
-      return patterns.some((pattern) => {
-        if (pattern === "/") {
-          return pathname === "/";
-        }
-
-        if (pattern.endsWith("(.*)")) {
-          const basePath = pattern.slice(0, -4);
-          return pathname === basePath || pathname.startsWith(`${basePath}/`);
-        }
-
-        return pathname === pattern;
-      });
-    };
-  },
 }));
 
 import { proxy } from "@/proxy";
 
 const mockEvent = {} as NextFetchEvent;
 
-describe("proxy route protection", () => {
+function expectPassThrough(
+  response: Response | null | undefined | void,
+  pathname: string,
+) {
+  expect(response?.status).toBe(200);
+  expect(response?.headers.get("x-middleware-next")).toBe("1");
+  expect(response?.headers.get("location")).toBeNull();
+  expect(response?.headers.get("x-middleware-request-x-next-pathname")).toBe(
+    pathname,
+  );
+}
+
+describe("proxy", () => {
   beforeEach(() => {
     authState.userId = null;
     authState.role = null;
@@ -131,48 +125,49 @@ describe("proxy route protection", () => {
     );
   });
 
-  it("redirects unauthenticated users from /app routes to /sign-in", async () => {
-    const request = new NextRequest("http://localhost:3000/app/profile");
-    const response = await proxy(request, mockEvent);
+  // Auth is enforced by each layout, page, Route Handler and Server Action
+  // (see page-auth-protection.test.tsx), not by path matching in the proxy.
+  it.each([
+    "/app",
+    "/app/profile",
+    "/app/c/task_123",
+    "/admin",
+    "/admin/users",
+  ])(
+    "passes signed-out requests for %s through to the resource's own auth check",
+    async (pathname) => {
+      const response = await proxy(
+        new NextRequest(`http://localhost:3000${pathname}`),
+        mockEvent,
+      );
 
-    expect(response?.status).toBe(307);
-    expect(response?.headers.get("location")).toBe(
-      "http://localhost:3000/sign-in",
-    );
-  });
+      expectPassThrough(response, pathname);
+    },
+  );
 
-  it("redirects unauthenticated users from /admin routes to /sign-in", async () => {
-    const request = new NextRequest("http://localhost:3000/admin");
-    const response = await proxy(request, mockEvent);
-
-    expect(response?.status).toBe(307);
-    expect(response?.headers.get("location")).toBe(
-      "http://localhost:3000/sign-in",
-    );
-  });
-
-  it("redirects non-admin users away from /admin", async () => {
+  it.each([
+    ["a signed-in non-admin", "user"],
+    ["an admin", "admin"],
+  ])("passes %s through to /admin", async (_label, role) => {
     authState.userId = "user_123";
-    authState.role = "user";
+    authState.role = role;
 
-    const request = new NextRequest("http://localhost:3000/admin");
-    const response = await proxy(request, mockEvent);
+    const response = await proxy(
+      new NextRequest("http://localhost:3000/admin"),
+      mockEvent,
+    );
 
-    expect(response?.status).toBe(307);
-    expect(response?.headers.get("location")).toBe("http://localhost:3000/403");
+    expectPassThrough(response, "/admin");
   });
 
-  it("allows admin users to access /admin", async () => {
-    authState.userId = "user_123";
-    authState.role = "admin";
-
-    const request = new NextRequest("http://localhost:3000/admin");
-    const response = await proxy(request, mockEvent);
-
-    expect(response?.status).toBe(200);
-    expect(response?.headers.get("x-middleware-next")).toBe("1");
-    expect(response?.headers.get("x-middleware-request-x-next-pathname")).toBe(
-      "/admin",
+  it("overwrites a client-supplied x-next-pathname header", async () => {
+    const response = await proxy(
+      new NextRequest("http://localhost:3000/app/settings", {
+        headers: { "x-next-pathname": "/app/onboarding" },
+      }),
+      mockEvent,
     );
+
+    expectPassThrough(response, "/app/settings");
   });
 });

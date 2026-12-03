@@ -1,8 +1,11 @@
 ﻿import Link from "next/link";
 import PageHead from "@/components/layout/PageHead";
 import { getAdminDashboardStats } from "@/lib/utils/admin-queries";
+import { requireAdminPageAccess } from "@/lib/utils/admin-auth";
 
 export default async function AdminDashboardPage() {
+  await requireAdminPageAccess();
+
   const stats = await getAdminDashboardStats();
 
   return (

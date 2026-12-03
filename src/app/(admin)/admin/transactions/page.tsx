@@ -1,6 +1,7 @@
 import PageHead from "@/components/layout/PageHead";
 import { AdminTransactionsTable } from "@/components/admin/transactions/admin-transactions-table";
 import { getAdminTransactions } from "@/lib/utils/admin-queries";
+import { requireAdminPageAccess } from "@/lib/utils/admin-auth";
 import { getEffectiveCurrencySymbol } from "@/lib/utils/effective-plan-config";
 
 interface AdminTransactionsPageProps {
@@ -20,6 +21,8 @@ function parsePositivePage(value?: string): number {
 export default async function AdminTransactionsPage({
   searchParams,
 }: AdminTransactionsPageProps) {
+  await requireAdminPageAccess();
+
   const { page } = await searchParams;
   const [transactionsResponse, currencySymbol] = await Promise.all([
     getAdminTransactions(parsePositivePage(page)),

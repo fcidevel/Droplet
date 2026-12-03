@@ -8,17 +8,17 @@ export default function PublicFooter() {
         <div className="public-footer-content">
           <div className="flex border-r border-black/25 pr-4 dark:border-white/10">
             <Image
-              src="/images/jwd_light.png"
-              alt="JordacheWD logo"
-              width={32}
-              height={32}
+              src="/images/fci-logo-grey.png"
+              alt="FCI logo"
+              width={24}
+              height={24}
               className="z-10"
               priority
             />
           </div>
 
           <div className="flex flex-col text-xxs leading-3 font-medium">
-            <span>&copy; {new Date().getFullYear()} JordacheWD.</span>
+            <span>&copy; {new Date().getFullYear()} FCI Devel.</span>
             <span>All rights reserved.</span>
           </div>
         </div>

@@ -6,7 +6,7 @@
 
 _Your AI assistant, your way_
 
-[![Live Demo](https://img.shields.io/badge/demo-live-brightgreen)](https://droplet.jwd-apps.com)
+[![Live Demo](https://img.shields.io/badge/demo-live-brightgreen)](https://droplet.fcidevel.com/)
 [![Next.js 16](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org/)
 [![React 19](https://img.shields.io/badge/React-19-61DAFB)](https://react.dev/)
 [![TypeScript 6](https://img.shields.io/badge/TypeScript-6-blue)](https://www.typescriptlang.org/)
@@ -23,7 +23,7 @@ Droplet is an AI chat assistant with six specialised personas, each with its own
 personality, expertise and conversational style. Users pick the assistant that fits
 the task and hold a real, streaming conversation with it, including image and audio
 generation. The live product runs at
-[droplet.jwd-apps.com](https://droplet.jwd-apps.com).
+[droplet.fcidevel.com](https://droplet.fcidevel.com/).
 
 ### Meet the Personas
 

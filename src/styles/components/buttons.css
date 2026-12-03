@@ -1,6 +1,6 @@
 @layer components {
   .btn {
-    font-family: var(--font-jwd-dosis), sans-serif;
+    font-family: var(--font-fci-dosis), sans-serif;
     @apply inline-flex items-center justify-center px-5 py-3 tracking-wider rounded-full uppercase text-center;
     @apply transition-all duration-500 ease-in-out disabled:cursor-not-allowed disabled:opacity-50 text-base font-semibold;
   }

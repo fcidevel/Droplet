@@ -22,7 +22,7 @@
   }
 
   .card-title {
-    font-family: var(--font-jwd-dosis), sans-serif;
+    font-family: var(--font-fci-dosis), sans-serif;
     @apply leading-tight font-medium text-3xl;
     @apply text-midnightBlue-500 dark:text-lavenderHaze-500;
   }

@@ -5,7 +5,7 @@
   .heading-4,
   .heading-5,
   .heading-6 {
-    font-family: var(--font-jwd-dosis), sans-serif;
+    font-family: var(--font-fci-dosis), sans-serif;
     @apply text-midnightBlue-500 dark:text-lavenderHaze-500;
     @apply leading-tight font-semibold;
   }

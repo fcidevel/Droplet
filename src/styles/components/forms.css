@@ -54,7 +54,7 @@
     @apply dark:file:bg-dustyBlue-500 dark:file:border-dustyBlue-500 dark:file:text-lavenderHaze-200;
     @apply dark:hover:file:bg-dustyBlue-600 dark:hover:file:border-dustyBlue-600;
     @apply file:transition-all file:duration-500 file:ease-in-out;
-    font-family: var(--font-jwd-dosis), sans-serif;
+    font-family: var(--font-fci-dosis), sans-serif;
   }
 
   /* ── Checkbox & Radio ── */

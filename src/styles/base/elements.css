@@ -18,7 +18,7 @@
   }
 
   body {
-    font-family: var(--font-jwd-albertsans), sans-serif;
+    font-family: var(--font-fci-albertsans), sans-serif;
     @apply scroll-smooth antialiased transition-all ease-in;
     @apply bg-lavenderHaze-300 text-midnightBlue-600 dark:bg-nightIndigo-800 dark:text-lavenderHaze-500;
     @apply pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-base leading-tight;
@@ -74,7 +74,7 @@ a:not(.btn):not(.icon-btn) {
 }
 
 a.menu-item {
-  font-family: var(--font-jwd-dosis), sans-serif;
+  font-family: var(--font-fci-dosis), sans-serif;
 }
 
 .skip-link {

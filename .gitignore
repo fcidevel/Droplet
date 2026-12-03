@@ -56,11 +56,9 @@ next-env.d.ts
 
 # AI agent tooling / local agent config
 .agents/
-.codex/
 .claude/
 .github/agents/
 skills-lock.json
-.env.codex
 
 # internal planning docs (not part of the public release)
 AGENTS.md

@@ -3,7 +3,6 @@
   "entry": ["tests/e2e/global.setup.ts"],
   "ignoreFiles": ["tests/unit/test-support/server-only.ts"],
   "ignoreDependencies": ["prettier"],
-  "ignoreBinaries": ["codex"],
   "ignoreExportsUsedInFile": {
     "interface": true,
     "type": true

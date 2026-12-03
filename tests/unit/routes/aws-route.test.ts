@@ -50,7 +50,7 @@ describe("/api/aws route", () => {
     vi.clearAllMocks();
     vi.mocked(currentUser).mockResolvedValue({
       id: "user_123",
-      username: "jwd-user",
+      username: "fci-user",
     } as unknown as Awaited<ReturnType<typeof currentUser>>);
     mockActiveUserStatus("active");
     vi.mocked(generateString).mockReturnValue("rand123");

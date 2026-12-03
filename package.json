@@ -2,12 +2,11 @@
   "name": "droplet",
   "version": "1.0.1",
   "private": true,
-  "author": "JordacheWD",
+  "author": "FCI Devel",
   "engines": {
     "node": "24.x"
   },
   "scripts": {
-    "codex": "dotenv -f .env.codex -- codex",
     "dev": "next dev --webpack",
     "build": "next build",
     "start": "next start",
@@ -57,7 +56,6 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.11.1",
     "@clerk/testing": "^2.0.1",
-    "@mikegarde/dotenv-cli": "^0.6.1",
     "@playwright/test": "^1.58.2",
     "@tailwindcss/postcss": "^4.2.1",
     "@testing-library/dom": "^10.4.1",
